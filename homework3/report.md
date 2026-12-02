@@ -370,13 +370,13 @@ int main() {
 | 函式 | 時間複雜度 | 空間複雜度 | 說明 |
 |----------|--------------|----------|----------|
 | GetNode           | O(1) 				| O(1)                  | 僅有可用節點 av 時直接抽用，否則 new 一個節點，皆為常數時間|
-| Chain()           | O(1) 				| O(1)                  | O(1)僅配置 header 或建立迭代器指標，不需走訪串列|
+| Chain()           | O(1) 				| O(1)                  | O(1) 僅配置 header 或建立迭代器指標，不需走訪串列|
 | Chain  / operator=| O(k^2)        | O(k)              | 複製 k 個節點，每次呼叫 InsertBack 又要走訪目前已插入的節點|
 | Polynomial  / operator=  | O(k^2) 			| O(k             |內部直接呼叫 Chain 的 operator=                     |
 | operator>>   | O(n^2)     		| O(n)           | 讀入 n 項並呼叫 InsertBack n 次，每次尾插都要走訪串列| 
 | operator<<   | O(k)      			| O(1)         |O(1)走訪環狀串列一圈輸出各項，並視 exp 決定輸出格式| 
 | operator+ / operator- | O((m+n)^2) 			| O(m+n)  | 雙指標合併需走訪兩串列共約 m+n 次，但每新增一項呼叫 InsertBack 會再往回走訪結果串列| 
-| operator*    | O(m^2 n^2)| O(mn)                 | 外層走訪m項、內層走訪n項產生 tempPoly，每次又做 c = c + tempPoly，項數多時成長快| 
+| operator*    | O(m^2 n^2)| O(mn)                 | 外層走訪m項、內層走訪 n 項產生 tempPoly，每次又做 c = c + tempPoly，項數多時成長快| 
 
 ## 測試與驗證
 | 測試案例 | 輸入多項式p1 | 輸入多項式p2 | 相加輸出 | 相減輸出 | 相乘輸出 |
